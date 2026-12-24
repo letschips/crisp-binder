@@ -126,8 +126,8 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .cf-go .cf-lid { visibility: hidden; }
 .cf-root .cf-lid { position: absolute; z-index: 10; top: -9px; padding: 0; border: 0; border-radius: 5px 10px 10px 5px; background: none; cursor: pointer; box-shadow: 1px 2px 2px rgb(30 30 15 / 34%), 5px 1px 0 -1px #efe6d1, 6px 2px 0 -1px rgb(80 62 36 / 60%), -9px 15px 22px rgb(30 30 15 / 28%), -22px 36px 54px rgb(30 30 15 / 20%); transition: box-shadow .25s; }
 .cf-root .cf-lid:hover { background: none; box-shadow: 1px 2px 2px rgb(30 30 15 / 34%), 7px 1px 0 -1px #efe6d1, 8px 2px 0 -1px rgb(80 62 36 / 60%), -12px 20px 26px rgb(30 30 15 / 32%), -28px 44px 60px rgb(30 30 15 / 22%); }
-.cf-lid img { display: block; width: 100%; height: 100%; max-width: none; border-radius: inherit; }
-.theme-dark .cf-lid img { border-radius: 5px 10px 10px 5px; }
+.cf-lid canvas { display: block; width: 100%; height: 100%; max-width: none; border-radius: inherit; }
+.theme-dark .cf-lid canvas { border-radius: 5px 10px 10px 5px; }
 .cf-one .cf-book { margin: 18px 20px 36px 14px; }
 .cf-one .cf-leaf { width: 100%; border-radius: 0 6px 6px 0; --turn: 270deg; }
 .cf-one .cf-ll { display: none; }
