@@ -71,7 +71,8 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 
 /* 按钮都是写在纸上的字 */
 .cf-root button { box-shadow: none; }
-.cf-root .cf-b { height: auto; min-height: 36px; padding: 0 9px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
+/* 和 Obsidian 的按钮同一种排法，翻页的画面才对得上 */
+.cf-root .cf-b { display: inline-flex; align-items: center; justify-content: center; height: auto; min-height: 36px; padding: 0 9px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
 .cf-root .cf-b:hover { background: var(--cf-hover); }
 .cf-root .cf-b:disabled { color: color-mix(in srgb, currentColor 42%, transparent); cursor: default; background: none; }
 .cf-root :is(.cf-b, .cf-sb, .cf-x, .cf-lid):focus-visible { outline: 2px solid var(--cf-blue); outline-offset: 1px; }
@@ -79,9 +80,13 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .cf-page, .cf-sheetl { -webkit-text-stroke: .32px currentColor; }
 .cf-article, .cf-flap { -webkit-text-stroke: 0; }
 .cf-flap, .cf-act, .cf-toast, .cf-flipb, .cf-nav, .cf-root .cf-blank, .cf-root .cf-none { font-family: var(--cf-plain) !important; }
+/* Obsidian 和主题会给图片加圆角、限宽，翻页的画面里没有那些规则：不盖住的话，翻完页图会变样 */
+.cf-root img:is(.cf-wash, .cf-stampimg, .cf-paper, .cf-pic) { border-radius: 0; }
+.workspace-leaf-content .cf-root img.cf-stampimg, .cf-root img.cf-stampimg { max-width: none; }
 .cf-wash { position: absolute; pointer-events: none; }
-.cf-l .cf-wash { left: -5%; top: -84px; width: 74%; max-width: 540px; }
-.cf-r .cf-wash { right: 0; bottom: 60px; width: 82%; max-width: 760px; }
+/* 日期写在左边还是右边，水彩都在同一处：跟着挪的话，翻页时会跳 */
+.cf-l .cf-wash { left: 0; top: -92px; width: min(94%, 660px); }
+.cf-r .cf-wash { right: 0; bottom: 60px; width: min(82%, 760px); }
 .cf-paper { position: absolute; z-index: -1; max-width: none !important; pointer-events: none; }
 
 /* 本子：封面垫底，两边各露一叠书页，最上面是正在看的两页 */
@@ -218,7 +223,6 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 /* 有的日子日期写在右边，邮戳换到左边 */
 :is([data-face="print"], [data-face="ring"]) .cf-head { flex-direction: row-reverse; }
 :is([data-face="print"], [data-face="ring"]) .cf-stampimg { right: auto; left: 9%; }
-:is([data-face="print"], [data-face="ring"]).cf-l .cf-wash { left: auto; right: -5%; }
 .cf-stampimg { position: absolute; right: 48px; top: 14px; width: calc(clamp(96px, 14.5vh, 128px) * var(--st, 1)); pointer-events: none; }
 /* 倒数日：写在日期下面的一行 */
 .cf-due { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; margin: calc(-6px * var(--hd)) 0 clamp(8px, 1.8vh, 20px) -8px; }
@@ -306,6 +310,10 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .cf-tie.one .cf-tiel { stroke-width: 1.9; stroke-opacity: .82; }
 .cf-dood path { fill: none; stroke: var(--cf-ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: .62; }
 .cf-root .cf-blank { position: absolute; left: 46px; right: 20px; top: 36%; text-align: center; font: 23px/1.6 var(--cf-hand); color: var(--cf-mute); pointer-events: none; }
+/* 纸面空白处按住能翻页 */
+.cf-stage { touch-action: pan-y; }
+.cf-page, .cf-cal { cursor: grab; }
+.cf-tug, .cf-tug * { cursor: grabbing !important; }
 .cf-it { position: absolute; cursor: grab; touch-action: none; transition: box-shadow .26s cubic-bezier(.3,0,.3,1); }
 .cf-it.up { cursor: grabbing; box-shadow: -18px 28px 28px rgb(50 38 20 / 14%), -36px 56px 60px rgb(50 38 20 / 14%); }
 .cf-pic { display: block; width: 100%; height: 100%; max-width: none !important; pointer-events: none; }
@@ -469,7 +477,7 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .cf-qa { padding: 26px 58px 26px 30px; }
 .cf-qb { padding: 26px 30px 26px 58px; }
 .cf-qp > :not(.cf-wash) { position: relative; }
-.cf-cal .cf-wash { left: -8%; top: -60px; width: 78%; max-width: 540px; }
+.cf-cal .cf-wash { left: -8%; top: -60px; width: min(78%, 540px); }
 .cf-qside { display: flex; flex: 0 0 25%; flex-direction: column; align-items: flex-start; min-width: 0; padding-right: 10px; }
 .cf-root .cf-cal h2 { margin: 0; font: clamp(50px, 8.6vh, 76px)/1.04 var(--cf-brush); -webkit-text-stroke: 0; }
 .cf-root .cf-qside h2 { margin: 0 0 6px 4px; writing-mode: vertical-rl; }
@@ -561,3 +569,11 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .crisp-brand-logo { width: 36px; height: 36px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
 .crisp-brand-logo svg { width: 100%; height: 100%; display: block; }
 .crisp-brand-slogan { color: var(--text-muted); font-size: 0.88rem; margin-top: 0; margin-bottom: 1.25rem; line-height: 1.45; }
+
+/* ---------- 设置页的封面 ---------- */
+.cf-covset { display: flex; align-items: flex-start; gap: 24px; margin-bottom: 18px; }
+.cf-covset > div { flex: 1; min-width: 0; }
+.cf-covset textarea { width: 100%; min-width: 180px; resize: vertical; }
+.cf-covview { flex: none; width: 210px; aspect-ratio: 3 / 4; margin-top: 12px; border-radius: 3px 6px 6px 3px; box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 18px rgb(0 0 0 / 16%); }
+.cf-covview.cf-pan { cursor: move; touch-action: none; }
+@media (max-width: 700px) { .cf-covset { flex-direction: column-reverse; } }
