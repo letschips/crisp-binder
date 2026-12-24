@@ -1,0 +1,10 @@
+{
+  "id": "crisp-binder",
+  "name": "Crisp Binder",
+  "version": "0.15.0",
+  "minAppVersion": "1.6.0",
+  "description": "A daily loose-leaf binder: plans and to-dos on the left, photos, notes and clippings on the right.",
+  "author": "letschips",
+  "authorUrl": "https://github.com/letschips",
+  "isDesktopOnly": true
+}
