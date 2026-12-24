@@ -18,6 +18,12 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .theme-dark .cf-mat-oat.cf-mat-oat.cf-mat-oat { --cf-desk: #302c25; }
 /* 设置页里的小块垫板 */
 .cf-mats { display: flex; gap: 10px; }
+.cf-knobs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.cf-knobs button { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; box-shadow: 0 1px 3px rgb(0 0 0 / 28%); }
+.cf-knobs button:hover { background: none; }
+.cf-knobs canvas { display: block; width: 100%; height: 100%; }
+.cf-knobs button[aria-checked="true"] { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.cf-knobs button:focus-visible { box-shadow: 0 0 0 5px var(--background-modifier-border-focus); }
 .cf-mats button.cf-swatch { width: 44px; height: 32px; padding: 0; border: 0; border-radius: 6px; cursor: pointer; background: var(--cf-mat); background-position: 9px 9px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 16%); }
 .cf-mats button.cf-swatch[aria-checked="true"] { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
 .cf-mats button.cf-swatch:focus-visible { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 16%), 0 0 0 5px var(--background-modifier-border-focus); }
@@ -127,6 +133,7 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .cf-root .cf-lid { position: absolute; z-index: 10; top: -9px; padding: 0; border: 0; border-radius: 5px 10px 10px 5px; background: none; cursor: pointer; box-shadow: 1px 2px 2px rgb(30 30 15 / 34%), 5px 1px 0 -1px #efe6d1, 6px 2px 0 -1px rgb(80 62 36 / 60%), -9px 15px 22px rgb(30 30 15 / 28%), -22px 36px 54px rgb(30 30 15 / 20%); transition: box-shadow .25s; }
 .cf-root .cf-lid:hover { background: none; box-shadow: 1px 2px 2px rgb(30 30 15 / 34%), 7px 1px 0 -1px #efe6d1, 8px 2px 0 -1px rgb(80 62 36 / 60%), -12px 20px 26px rgb(30 30 15 / 32%), -28px 44px 60px rgb(30 30 15 / 22%); }
 .cf-lid canvas { display: block; width: 100%; height: 100%; max-width: none; border-radius: inherit; }
+.cf-root .cf-lid .cf-hook { position: absolute; width: auto; height: auto; border-radius: 0; pointer-events: none; }
 .theme-dark .cf-lid canvas { border-radius: 5px 10px 10px 5px; }
 .cf-one .cf-book { margin: 18px 20px 36px 14px; }
 .cf-one .cf-leaf { width: 100%; border-radius: 0 6px 6px 0; --turn: 270deg; }
