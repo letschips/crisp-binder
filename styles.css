@@ -3,12 +3,24 @@
 .cf-host.view-content { padding: 0; overflow: hidden; }
 /* 整页都是桌面：收起自己视图的标题栏，标签栏也铺同一块垫板 */
 body:not(.is-mobile) .workspace-leaf-content[data-type="crisp-binder"] > .view-header { display: none; }
-.cf-root, .workspace-tabs.cf-tabs { --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
+.cf-root, .workspace-tabs.cf-tabs, .cf-mats button { --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
   --cf-desk: #a5ae9f; --cf-g1: rgb(255 255 255 / 11%); --cf-g2: rgb(255 255 255 / 24%);
   --cf-mat: linear-gradient(var(--cf-g2) 1px, transparent 1px) 0 calc(-1px * var(--cf-top, 0)) / 120px 120px, linear-gradient(90deg, var(--cf-g2) 1px, transparent 1px) 0 0 / 120px 120px, linear-gradient(var(--cf-g1) 1px, transparent 1px) 0 calc(-1px * var(--cf-top, 0)) / 24px 24px, linear-gradient(90deg, var(--cf-g1) 1px, transparent 1px) 0 0 / 24px 24px, var(--grain) 0 0 / 180px, var(--cf-desk); }
 .cf-root { background: var(--cf-mat); }
+/* 垫板换色 */
+.cf-mat-blue.cf-mat-blue { --cf-desk: #9eadba; }
+.cf-mat-pink.cf-mat-pink { --cf-desk: #cbaeac; }
+.cf-mat-oat.cf-mat-oat { --cf-desk: #c0b7a4; }
 body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var(--cf-mat) !important; }
-.theme-dark .cf-root, .theme-dark .workspace-tabs.cf-tabs { --cf-desk: #262c28; --cf-g1: rgb(255 255 255 / 3%); --cf-g2: rgb(255 255 255 / 7%); }
+.theme-dark :is(.cf-root, .workspace-tabs.cf-tabs, .cf-mats button) { --cf-desk: #262c28; --cf-g1: rgb(255 255 255 / 3%); --cf-g2: rgb(255 255 255 / 7%); }
+.theme-dark .cf-mat-blue.cf-mat-blue.cf-mat-blue { --cf-desk: #242b33; }
+.theme-dark .cf-mat-pink.cf-mat-pink.cf-mat-pink { --cf-desk: #35292b; }
+.theme-dark .cf-mat-oat.cf-mat-oat.cf-mat-oat { --cf-desk: #302c25; }
+/* 设置页里的小块垫板 */
+.cf-mats { display: flex; gap: 10px; }
+.cf-mats button.cf-swatch { width: 44px; height: 32px; padding: 0; border: 0; border-radius: 6px; cursor: pointer; background: var(--cf-mat); background-position: 9px 9px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 16%); }
+.cf-mats button.cf-swatch[aria-checked="true"] { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.cf-mats button.cf-swatch:focus-visible { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 16%), 0 0 0 5px var(--background-modifier-border-focus); }
 .cf-root {
   --cf-paper: #f8f3e6; --cf-dot: rgb(176 104 74 / 13%); --cf-edge: #fbf7ec; --cf-ink: #2b2c33; --cf-mute: #756c5e; --cf-past: #71675a; --cf-rule: 60 50 35; --cf-red: #b8402e; --cf-blue: #2f6076; --cf-clip: #faf7ef; --cf-slip: #f7f1e2; --cf-flap: #cdac7f; --cf-flapink: #4a3719; --cf-pen: #2d4a60; --cf-hover: rgb(120 84 30 / 9%); --cf-note: #fdf8ea; --cf-hl: .5;
   --cf-song: "Songti SC", SimSun, serif; --cf-hand: "ZiYuQingMeiYingBi", "HanziPen SC", "Kaiti SC", KaiTi, "Segoe Print", cursive; --cf-plain: "HanziPen SC", "Kaiti SC", KaiTi, "Segoe Print", cursive; --cf-brush: "Xingkai SC", STXingkai, "Kaiti SC", KaiTi, "Segoe Print", serif;
@@ -21,11 +33,23 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .cf-root :is(h1, h2) { color: inherit; font-family: var(--cf-song); font-weight: 400; }
 
 /* 书脊和环扣 */
-.cf-spine { position: absolute; z-index: 5; top: 0; bottom: 0; left: 50%; width: 46px; margin-left: -23px; pointer-events: none; background: linear-gradient(90deg, rgb(58 38 14 / 30%), rgb(58 38 14 / 12%) 38%, rgb(255 250 235 / 26%) 50%, rgb(58 38 14 / 12%) 62%, rgb(58 38 14 / 30%)); }
-.cf-spine::before, .cf-spine::after { content: ""; position: absolute; top: 0; bottom: 0; width: 34px; }
-.cf-spine::before { right: 100%; background: linear-gradient(270deg, rgb(40 32 20 / 13%), transparent); }
-.cf-spine::after { left: 100%; background: linear-gradient(90deg, rgb(40 32 20 / 13%), transparent); }
-.theme-dark .cf-spine { background: linear-gradient(90deg, rgb(0 0 0 / 46%), rgb(0 0 0 / 18%) 38%, rgb(255 255 255 / 7%) 50%, rgb(0 0 0 / 18%) 62%, rgb(0 0 0 / 46%)); }
+/* 两页之间的沟：两侧是一沓纸的内边，一张比一张低；沟底是封面的皮，正中一条固定环扣的金属底座 */
+.cf-spine { --hide: #a57c50; --s1: #e9e2d0; --s2: #d8cfba; --s3: #c2b69d; --gap: rgb(66 46 22 / 55%); --deep: 36 20 6; position: absolute; z-index: 5; top: 0; bottom: 0; left: 50%; width: 46px; margin-left: -23px; pointer-events: none;
+  background: linear-gradient(90deg, var(--s1) 1.6px, var(--gap) 1.6px 2.2px, var(--s2) 2.2px 3.8px, var(--gap) 3.8px 4.4px, var(--s3) 4.4px 5.8px, rgb(var(--deep) / 72%) 5.8px, rgb(var(--deep) / 40%) 9px, rgb(var(--deep) / 14%) 15px, transparent 23px) 0 0 / 50% 100% no-repeat, linear-gradient(270deg, var(--s1) 1.6px, var(--gap) 1.6px 2.2px, var(--s2) 2.2px 3.8px, var(--gap) 3.8px 4.4px, var(--s3) 4.4px 5.8px, rgb(var(--deep) / 58%) 5.8px, rgb(var(--deep) / 30%) 9px, rgb(var(--deep) / 10%) 14px, transparent 23px) 100% 0 / 50% 100% no-repeat, linear-gradient(rgb(var(--deep) / 34%), transparent 26px, transparent calc(100% - 26px), rgb(var(--deep) / 34%)), var(--grain) 0 0 / 180px, var(--hide); }
+/* 纸面往沟里弯下去 */
+.cf-spine::before, .cf-spine::after { content: ""; position: absolute; top: 0; bottom: 0; width: 46px; }
+.cf-spine::before { right: 100%; background: linear-gradient(270deg, rgb(50 36 16 / 26%), rgb(50 36 16 / 13%) 22%, rgb(50 36 16 / 4%) 58%, transparent); }
+.cf-spine::after { left: 100%; background: linear-gradient(90deg, rgb(50 36 16 / 20%), rgb(50 36 16 / 9%) 22%, rgb(50 36 16 / 3%) 58%, transparent); }
+.cf-rail { position: absolute; top: 14px; bottom: 14px; left: 50%; width: 14px; margin-left: -7px; border-radius: 7px; background: linear-gradient(90deg, #75736e, #a5a39d 18%, #d6d4cd 38%, #bfbdb6 54%, #918f89 80%, #66645f); box-shadow: 0 0 0 .5px rgb(30 20 8 / 55%), 2px 2px 4px rgb(30 16 4 / 50%); }
+/* 两头的铆钉 */
+.cf-rail::before, .cf-rail::after { content: ""; position: absolute; left: 3px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fff, #c4c5c6 42%, #7c7e82); box-shadow: 0 0 0 .6px rgb(40 40 44 / 60%), .5px 1px 1px rgb(20 20 24 / 45%); }
+.cf-rail::before { top: 5px; }
+.cf-rail::after { bottom: 5px; }
+.theme-dark .cf-spine { --hide: #553d24; --s1: #55514a; --s2: #48443d; --s3: #3b3832; --gap: rgb(0 0 0 / 60%); --deep: 0 0 0; }
+.theme-dark .cf-spine::before { background: linear-gradient(270deg, rgb(0 0 0 / 40%), rgb(0 0 0 / 18%) 22%, rgb(0 0 0 / 6%) 58%, transparent); }
+.theme-dark .cf-spine::after { background: linear-gradient(90deg, rgb(0 0 0 / 34%), rgb(0 0 0 / 14%) 22%, rgb(0 0 0 / 5%) 58%, transparent); }
+.theme-dark .cf-rail { background: linear-gradient(90deg, #37383b, #707276 16%, #a9aaac 36%, #85878a 52%, #505255 80%, #2e2f32); }
+.theme-dark .cf-rail::before, .theme-dark .cf-rail::after { background: radial-gradient(circle at 36% 30%, #c9cacc, #85878a 42%, #4a4b4f); }
 .cf-rings { position: absolute; z-index: 6; inset: 0 auto 0 50%; width: 0; pointer-events: none; }
 .cf-ring { position: absolute; left: -45px; width: 90px; height: 48px; overflow: visible; }
 .theme-dark .cf-m0 { stop-color: #b4b7be; }
@@ -52,7 +76,7 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .cf-root .cf-b:disabled { color: color-mix(in srgb, currentColor 42%, transparent); cursor: default; background: none; }
 .cf-root :is(.cf-b, .cf-sb, .cf-x, .cf-lid):focus-visible { outline: 2px solid var(--cf-blue); outline-offset: 1px; }
 .cf-w { display: inline-block; font-style: normal; }
-.cf-page { -webkit-text-stroke: .32px currentColor; }
+.cf-page, .cf-sheetl { -webkit-text-stroke: .32px currentColor; }
 .cf-article, .cf-flap { -webkit-text-stroke: 0; }
 .cf-flap, .cf-act, .cf-toast, .cf-flipb, .cf-nav, .cf-root .cf-blank, .cf-root .cf-none { font-family: var(--cf-plain) !important; }
 .cf-wash { position: absolute; pointer-events: none; }
@@ -104,7 +128,7 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .cf-one .cf-ll { display: none; }
 .cf-one .cf-cover { left: -10px; right: -15px; }
 .cf-one .cf-cover::before { left: 0; }
-.cf-blank-l .cf-l > * { visibility: hidden; }
+.cf-blank-l :is(.cf-l > *, .cf-sheetl) { visibility: hidden; }
 .cf-page { position: absolute; top: 0; bottom: 0; width: 50%; }
 .cf-l { left: 0; padding: 26px 56px 24px 6.5%; overflow: hidden; scrollbar-width: none; }
 .cf-l.cf-long { overflow: hidden auto; }
@@ -269,6 +293,10 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 
 /* 右页：收进来的东西。光从右上来，影子往左下落 */
 .cf-sheet { position: absolute; left: 48px; right: 26px; top: 20px; bottom: 140px; }
+/* 贴在左页的东西：空的地方不挡字 */
+.cf-sheetl { position: absolute; top: 20px; pointer-events: none; }
+.cf-sheetl[hidden] { display: none; }
+.cf-sheetl .cf-it { pointer-events: auto; }
 .cf-dood { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 /* 双链：红铅笔画的箭头，底下垫一道纸色，压到字上也分得清 */
 .cf-ties { position: absolute; inset: 0; z-index: 900; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -430,7 +458,7 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 @media (prefers-reduced-motion: reduce) { .cf-root * { transition: none !important; animation: none !important; } }
 
 /* 月历和年历：盖在两页上，底下的那一天藏起来 */
-.cf-map.cf-map .cf-page, .cf-map.cf-map .cf-page * { visibility: hidden; }
+.cf-map.cf-map :is(.cf-page, .cf-sheetl), .cf-map.cf-map :is(.cf-page, .cf-sheetl) * { visibility: hidden; }
 .cf-map .cf-flipb { display: none; }
 .cf-map .cf-book { --cf-lines: linear-gradient(transparent, transparent); }
 .cf-root .cf-mo { position: relative; align-self: flex-start; min-height: 0; padding: 0; font: inherit; }
