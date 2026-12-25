@@ -3,7 +3,7 @@
 .cf-host.view-content { padding: 0; overflow: hidden; }
 /* 整页都是桌面：收起自己视图的标题栏，标签栏也铺同一块垫板 */
 body:not(.is-mobile) .workspace-leaf-content[data-type="crisp-binder"] > .view-header { display: none; }
-.cf-root, .workspace-tabs.cf-tabs, .cf-mats button { --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
+.cf-root, .workspace-tabs.cf-tabs, .cf-mats button, .cf-menu { --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
   --cf-desk: #a5ae9f; --cf-g1: rgb(255 255 255 / 11%); --cf-g2: rgb(255 255 255 / 24%);
   --cf-mat: linear-gradient(var(--cf-g2) 1px, transparent 1px) 0 calc(-1px * var(--cf-top, 0)) / 120px 120px, linear-gradient(90deg, var(--cf-g2) 1px, transparent 1px) 0 0 / 120px 120px, linear-gradient(var(--cf-g1) 1px, transparent 1px) 0 calc(-1px * var(--cf-top, 0)) / 24px 24px, linear-gradient(90deg, var(--cf-g1) 1px, transparent 1px) 0 0 / 24px 24px, var(--grain) 0 0 / 180px, var(--cf-desk); }
 .cf-root { background: var(--cf-mat); }
@@ -188,7 +188,21 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 /* 往年今日：页脚一行字，点开是夹着的一张旧纸 */
 .cf-l.cf-hp { padding-bottom: 62px; }
 .cf-root .cf-past { position: absolute; z-index: 1; left: calc(6.5% - 8px); bottom: 15px; display: flex; align-items: center; gap: 7px; max-width: calc(93.5% - 170px); height: auto; min-height: 34px; padding: 0 8px; font: 18px/1.5 var(--cf-hand); color: var(--cf-mute); white-space: nowrap; }
-.cf-root .cf-past[hidden], .cf-pastc[hidden], .cf-torn .cf-past { display: none; }
+/* 点日期翻出来的小日历 */
+.cf-hop { position: absolute; z-index: 10; width: 304px; max-width: calc(100% - 16px); max-height: calc(100% - 16px); overflow: hidden auto; scrollbar-width: none; padding: 10px 14px 8px; border-radius: 3px 9px 4px 7px; pointer-events: auto; color: var(--cf-ink); background: var(--grain) 0 0 / 180px, var(--cf-note); box-shadow: 0 0 0 .5px rgb(60 44 20 / 28%), -1px 2px 2px rgb(50 38 20 / 24%), -6px 10px 18px rgb(50 38 20 / 24%); }
+.cf-hop::-webkit-scrollbar { display: none; }
+.cf-hop header { display: flex; align-items: center; }
+.cf-root .cf-hop .cf-hopm { gap: 8px; margin-right: auto; padding: 0 6px; font: 23px/1.4 var(--cf-hand); }
+.cf-hopm b { font-weight: 400; }
+.cf-hopm small { font-size: 17px; color: var(--cf-mute); }
+.cf-hopg { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: 28px; grid-auto-rows: 35px; height: 238px; text-align: center; }
+.cf-hopg span { font: 16px/28px var(--cf-hand); color: var(--cf-mute); overflow: hidden; }
+.cf-root .cf-hop .cf-hopd { position: relative; min-width: 0; min-height: 0; margin: 1px; padding: 0; font: 20px/1 var(--cf-hand); }
+.cf-root .cf-hop .cf-hopd.here { background: color-mix(in srgb, var(--cf-blue) 20%, transparent); border-radius: 48% 52% 44% 56% / 55% 46% 54% 45%; }
+.cf-hopd.now::after { content: ""; position: absolute; inset: 0 2px; border: 1.8px solid var(--cf-red); border-radius: 48% 52% 46% 54% / 54% 46% 55% 45%; transform: rotate(-6deg); }
+.cf-hop footer { display: flex; justify-content: flex-end; }
+.cf-root .cf-hop .cf-hopt { min-height: 32px; font: 19px/1.4 var(--cf-hand); color: var(--cf-red); }
+.cf-hop[hidden], .cf-root .cf-past[hidden], .cf-pastc[hidden], .cf-torn .cf-past { display: none; }
 .cf-past b { flex: none; font-weight: 400; color: var(--cf-red); }
 .cf-past span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .cf-past em { flex: none; font-style: normal; }
@@ -411,6 +425,15 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 /* 小纸条：选中后的动作、提示 */
 .cf-act, .cf-toast { position: absolute; z-index: 9; background: var(--grain) 0 0 / 180px, var(--cf-note); color: var(--cf-ink); box-shadow: 0 0 0 .5px rgb(60 44 20 / 28%), -1px 2px 2px rgb(50 38 20 / 24%), -5px 9px 16px rgb(50 38 20 / 20%); }
 .cf-act { display: flex; padding: 2px 4px; border-radius: 3px 9px 4px 7px; font-size: 19px; }
+/* 弹出的菜单挂在 body 上，拿不到 .cf-root 的颜色，这里另给一份；手机上是系统式的底部面板，不动 */
+.cf-menu { --cf-note: #fdf8ea; --cf-ink: #2b2c33; --cf-flapink: #4a3719; --cf-hover: rgb(120 84 30 / 11%); --cf-plain: "HanziPen SC", "Kaiti SC", KaiTi, "Segoe Print", cursive; }
+.theme-dark .cf-menu { --cf-note: #4a4438; --cf-ink: #e2dccf; --cf-flapink: #e6d6b6; --cf-hover: rgb(255 255 255 / 9%); }
+/* 半透明外观的片段用 !important 统一改菜单底色和阴影，纸面要盖过它 */
+body:not(.is-phone) .menu.cf-menu.cf-menu.cf-menu { padding: 7px 6px; border: 0 !important; border-radius: 3px 9px 4px 7px; background: var(--grain) 0 0 / 180px, var(--cf-note) !important; color: var(--cf-ink); box-shadow: 0 0 0 .5px rgb(60 44 20 / 28%), -1px 2px 2px rgb(50 38 20 / 24%), -5px 9px 16px rgb(50 38 20 / 20%) !important; }
+body:not(.is-phone) .menu.cf-menu .menu-item { padding: 3px 14px 3px 10px; border-radius: 3px 7px 4px 6px; color: var(--cf-ink); font: 18px/1.5 var(--cf-plain); }
+body:not(.is-phone) .menu.cf-menu .menu-item-title { font: inherit; color: inherit; }
+body:not(.is-phone) .menu.cf-menu .menu-item-icon { color: var(--cf-flapink); }
+body:not(.is-phone) .menu.cf-menu .menu-item.selected:not(.is-disabled, .is-label) { background: var(--cf-hover) !important; color: var(--cf-ink); }
 .cf-toast { left: 50%; bottom: 62px; max-width: 90%; transform: translateX(-50%) rotate(-.6deg); padding: 8px 20px; border-radius: 3px 8px 4px 9px; font-size: 20px; pointer-events: none; visibility: hidden; }
 .cf-toast.on { visibility: visible; }
 .cf-root .cf-flipb { position: absolute; left: 0; bottom: 6px; font-size: 19px; color: var(--cf-blue); }
