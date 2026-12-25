@@ -98,13 +98,13 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 /* 本子：封面垫底，两边各露一叠书页，最上面是正在看的两页 */
 .cf-book { position: relative; flex: 1 1 0; min-height: 0; margin: 18px 36px 36px; }
 .cf-stage { position: absolute; inset: 0; z-index: 1; }
-.cf-cover { position: absolute; inset: -9px -26px -15px; border-radius: 9px; background: radial-gradient(120% 90% at 30% 0, rgb(255 236 205 / 16%), transparent 60%), var(--grain) 0 0 / 180px, #b88d5f; box-shadow: inset 0 1px 0 rgb(255 238 208 / 45%), inset 1px 0 0 rgb(255 238 208 / 22%), inset -1px 0 0 rgb(60 34 10 / 32%), inset 0 -3px 0 rgb(60 34 10 / 26%), inset 0 -4px 0 rgb(255 238 208 / 20%), -1px 2px 2px rgb(30 30 15 / 40%), -5px 8px 10px rgb(30 30 15 / 24%), -12px 18px 26px rgb(30 30 15 / 24%); }
+.cf-cover { position: absolute; inset: -9px -26px -15px; border-radius: 9px; background: radial-gradient(120% 90% at 30% 0, rgb(255 236 205 / 16%), transparent 60%), var(--grain) 0 0 / 180px, var(--hide0, #b88d5f); box-shadow: inset 0 1px 0 rgb(255 238 208 / 45%), inset 1px 0 0 rgb(255 238 208 / 22%), inset -1px 0 0 rgb(60 34 10 / 32%), inset 0 -3px 0 rgb(60 34 10 / 26%), inset 0 -4px 0 rgb(255 238 208 / 20%), -1px 2px 2px rgb(30 30 15 / 40%), -5px 8px 10px rgb(30 30 15 / 24%), -12px 18px 26px rgb(30 30 15 / 24%); }
 /* 包边的缝线；正中是书脊，两侧各一道压槽 */
 .cf-cover::after { content: ""; position: absolute; inset: 4px 4px 7px; border: 1px dashed rgb(255 236 200 / 50%); border-radius: 6px; }
-.cf-cover::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 76px; margin-left: -38px; background: linear-gradient(90deg, rgb(50 28 8 / 0), rgb(50 28 8 / 48%) 7%, rgb(255 236 200 / 28%) 13%, rgb(50 28 8 / 14%) 30%, rgb(255 236 200 / 16%) 50%, rgb(50 28 8 / 14%) 70%, rgb(255 236 200 / 28%) 87%, rgb(50 28 8 / 48%) 93%, rgb(50 28 8 / 0)), #b88d5f; box-shadow: inset 0 -3px 0 rgb(60 34 10 / 26%), inset 0 -4px 0 rgb(255 238 208 / 20%); }
-.theme-dark .cf-cover { background: var(--grain) 0 0 / 180px, #64492b; box-shadow: inset 0 1px 0 rgb(255 226 180 / 20%), inset 0 -3px 0 rgb(0 0 0 / 32%), -1px 2px 3px rgb(0 0 0 / 50%), -12px 18px 26px rgb(0 0 0 / 42%); }
+.cf-cover::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 76px; margin-left: -38px; background: linear-gradient(90deg, rgb(50 28 8 / 0), rgb(50 28 8 / 48%) 7%, rgb(255 236 200 / 28%) 13%, rgb(50 28 8 / 14%) 30%, rgb(255 236 200 / 16%) 50%, rgb(50 28 8 / 14%) 70%, rgb(255 236 200 / 28%) 87%, rgb(50 28 8 / 48%) 93%, rgb(50 28 8 / 0)), var(--hide0, #b88d5f); box-shadow: inset 0 -3px 0 rgb(60 34 10 / 26%), inset 0 -4px 0 rgb(255 238 208 / 20%); }
+.theme-dark .cf-cover { background: var(--grain) 0 0 / 180px, var(--hide1, #64492b); box-shadow: inset 0 1px 0 rgb(255 226 180 / 20%), inset 0 -3px 0 rgb(0 0 0 / 32%), -1px 2px 3px rgb(0 0 0 / 50%), -12px 18px 26px rgb(0 0 0 / 42%); }
 .theme-dark .cf-cover::after { border-color: rgb(255 226 180 / 24%); }
-.theme-dark .cf-cover::before { background: linear-gradient(90deg, rgb(0 0 0 / 0), rgb(0 0 0 / 46%) 7%, rgb(255 226 180 / 14%) 13%, rgb(0 0 0 / 18%) 30%, rgb(255 226 180 / 8%) 50%, rgb(0 0 0 / 18%) 70%, rgb(255 226 180 / 14%) 87%, rgb(0 0 0 / 46%) 93%, rgb(0 0 0 / 0)), #64492b; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 32%); }
+.theme-dark .cf-cover::before { background: linear-gradient(90deg, rgb(0 0 0 / 0), rgb(0 0 0 / 46%) 7%, rgb(255 226 180 / 14%) 13%, rgb(0 0 0 / 18%) 30%, rgb(255 226 180 / 8%) 50%, rgb(0 0 0 / 18%) 70%, rgb(255 226 180 / 14%) 87%, rgb(0 0 0 / 46%) 93%, rgb(0 0 0 / 0)), var(--hide1, #64492b); box-shadow: inset 0 -3px 0 rgb(0 0 0 / 32%); }
 /* 压在下面的一沓纸 */
 .cf-block { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .cf-block path { fill: var(--cf-edge); stroke: rgb(84 62 34 / 38%); stroke-width: .7; }
@@ -537,8 +537,15 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .cf-qhead, .cf-root .cf-qkey { display: flex; flex: none; align-items: center; height: 78px; }
 .cf-qhead .cf-qnav { margin: 6px 0 0 12px; }
 .cf-qhead .cf-qacts { flex-direction: row; align-items: center; margin: 6px 0 0 auto; }
-.cf-root .cf-qkey { justify-content: flex-end; gap: 18px; font-size: 17px; color: var(--cf-mute); }
-.cf-qkey span { display: flex; align-items: center; gap: 6px; }
+.cf-root.cf-tight:not(.cf-one) .cf-qhead .cf-qacts { font-size: 16px; }
+.cf-root.cf-tight:not(.cf-one) .cf-qhead .cf-qacts .cf-b { padding: 0 4px; }
+.cf-root.cf-tight:not(.cf-one) .cf-qhead .cf-qnav { margin-left: 2px; }
+.cf-root.cf-slim:not(.cf-one) .cf-cal .cf-qhead h2 { font-size: 42px; }
+.cf-root.cf-slim:not(.cf-one) .cf-qhead .cf-qacts .cf-b { padding: 0 3px; }
+.cf-root.cf-slim:not(.cf-one) .cf-qkey { gap: 0; }
+.cf-root.cf-slim:not(.cf-one) .cf-qkey .cf-b { gap: 4px; padding: 0 4px; }
+.cf-root .cf-qacts [hidden] { display: none; }
+.cf-root .cf-qkey { justify-content: flex-end; gap: 4px; font-size: 17px; color: var(--cf-mute); }
 .cf-qkey i { width: 17px; height: 15px; border-radius: 48% 52% 44% 56% / 55% 46% 54% 45%; background: color-mix(in srgb, var(--m) 72%, transparent); }
 .cf-qms { display: grid; flex: 1 1 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px 34px; min-height: 0; }
 .cf-qm { display: flex; flex-direction: column; min-height: 0; }
@@ -565,7 +572,7 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .cf-one .cf-qi svg { width: 17px; height: 17px; }
 .cf-one .cf-qs { display: none; }
 .cf-one .cf-qf { flex: 0 1 auto; aspect-ratio: 1; padding: 2px; margin: 0 1px 2px; }
-.cf-one .cf-qkey { flex-wrap: wrap; justify-content: flex-start; gap: 2px 12px; height: auto; padding: 4px 0 8px 2px; font-size: 16px; }
+.cf-one .cf-qkey { flex-wrap: wrap; justify-content: flex-start; gap: 0 2px; height: auto; padding: 2px 0 6px; font-size: 16px; }
 .cf-one .cf-cal.cf-year .cf-qa { overflow: hidden auto; scrollbar-width: none; }
 .cf-one .cf-qms { flex: none; grid-auto-rows: 176px; gap: 12px 18px; }
 .cf-root.cf-one .cf-qmd { font-size: 14.5px; }
@@ -584,3 +591,25 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .cf-covview { flex: none; width: 210px; aspect-ratio: 3 / 4; margin-top: 12px; border-radius: 3px 6px 6px 3px; box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 18px rgb(0 0 0 / 16%); }
 .cf-covview.cf-pan { cursor: move; touch-action: none; }
 @media (max-width: 700px) { .cf-covset { flex-direction: column-reverse; } }
+/* 封面底色：--hide0 浅色，--hide1 深色；封面那张画的底色在 ink.js 的 HIDE */
+.cf-root[data-hide="green"] { --hide0: #4f6455; --hide1: #35443a; }
+.cf-root[data-hide="navy"] { --hide0: #445a73; --hide1: #2f3e50; }
+.cf-root[data-hide="linen"] { --hide0: #d6cab0; --hide1: #7a705c; }
+/* 内袋摊开 */
+.cf-root .cf-more { position: absolute; z-index: 1; right: 18px; top: 43px; min-height: 28px; padding: 0 12px; border-radius: 7px 8px 0 0; font: 16px/1.3 var(--cf-plain); color: var(--cf-flapink); background: var(--grain) 0 0 / 180px, var(--cf-flap); box-shadow: 0 -1px 0 rgb(255 255 255 / 45%), -2px -3px 7px rgb(50 38 20 / 16%); }
+.cf-root .cf-more:hover { background: var(--grain) 0 0 / 180px, color-mix(in srgb, var(--cf-flapink) 10%, var(--cf-flap)); }
+.cf-root .cf-more[hidden], .cf-back .cf-more { display: none; }
+.cf-pocket.cf-spread { z-index: 1000; height: min(480px, 66%); }
+.cf-spread .cf-slips { inset: 0 0 52px; display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 12px; align-content: start; padding: 20px 20px 44px; overflow: hidden auto; border-radius: 10px 0 0; background: var(--grain) 0 0 / 180px, var(--cf-note); box-shadow: 0 0 0 .5px rgb(60 44 20 / 28%), -5px -7px 18px rgb(50 38 20 / 20%); }
+.cf-spread .cf-slips .cf-slip { max-width: none; height: 118px; margin-top: 0; }
+.cf-spread .cf-slips .cf-slip:hover { top: -3px; }
+.cf-spread .cf-flap { inset: auto 0 0; height: 52px; }
+.cf-root .cf-spread .cf-more { top: auto; bottom: 52px; }
+/* 年历只看一种心情 */
+.cf-root .cf-qkey .cf-b { gap: 6px; min-height: 32px; padding: 0 7px; }
+.cf-root .cf-qkey .cf-b[aria-pressed="true"] { color: var(--cf-ink); background: var(--cf-hover); box-shadow: inset 0 -2px 0 var(--cf-red); }
+.cf-root .cf-qpick .cf-qmd:not(.hit) { color: color-mix(in srgb, var(--cf-mute) 55%, transparent); }
+.cf-root .cf-qpick .cf-qmd:not(.hit)::before { content: none; }
+.cf-seek small { color: var(--text-muted); }
+.cf-skip textarea { width: 200px; resize: vertical; }
+.cf-knobs button.cf-hide { border-radius: 7px; }
