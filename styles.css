@@ -125,6 +125,8 @@ body .workspace .workspace-tabs.workspace-tabs.cf-tabs.cf-tabs { background: var
 .cf-lr { right: 0; border-radius: 0 6px 6px 0; box-shadow: inset -1px 0 0 rgb(255 255 255 / 40%), 1px 1px 2px rgb(60 42 18 / 30%); --turn: 270deg; }
 .theme-dark .cf-leaf { box-shadow: 0 1px 2px rgb(0 0 0 / 45%); background: linear-gradient(var(--turn), transparent 72%, rgb(255 255 255 / 4%) 86%, rgb(0 0 0 / 12%) 94%, rgb(0 0 0 / 38%)), var(--cf-lines), var(--grain) 0 0 / 180px, var(--cf-leaf); }
 .cf-turn { position: absolute; z-index: 4; pointer-events: none; }
+/* 翻起来的纸压过书脊和环的那一段 */
+.cf-turn2 { z-index: 7; }
 .cf-over { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
 .cf-over > button, .cf-over .cf-act { pointer-events: auto; }
 /* 合上的时候只看见封面 */
